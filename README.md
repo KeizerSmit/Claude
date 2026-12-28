@@ -67,3 +67,9 @@ De exacte WHOOP-formules zijn niet openbaar; dit is een eigen benadering die dez
 cd docs && python3 -m http.server 8000   # http://localhost:8000
 npm test                                  # parser, API-conversies en scores
 ```
+
+## Topset — losse kracht-app
+
+`docs/topset/` is een losse app voor alleen je krachttraining (schema's, trainingen afvinken, rusttimer, deload, notities plakken, PR's, voortgang, krachtindex, volume en spierherstel), zonder Fitbit of Google. Adres: https://keizersmit.github.io/Claude/topset/ — zet hem via Safari op je beginscherm.
+
+Overzetten uit Pulse: Pulse → Profiel → **Kopieer krachtlog voor Topset**, daarna in Topset **Plak uit Pulse** (of zet een Pulse-back-upbestand terug). Data staat lokaal op je telefoon; maak af en toe een back-up via Profiel → Back-up maken.

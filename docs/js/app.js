@@ -1912,6 +1912,8 @@ function viewSettings() {
 
   <div class="list-header">Data</div>
   <div class="list">
+    <button class="row tap" data-act="copy-strength"><div class="badge" style="background:var(--muscle)">${I.dumbbell}</div><div class="grow"><div class="title">Kopieer krachtlog voor Topset</div><div class="sub">zet je trainingen en schema's over naar de losse kracht-app</div></div><span class="chev">${I.chev}</span></button>
+    <a class="row tap" href="https://keizersmit.github.io/Claude/topset/" target="_blank" rel="noopener"><div class="grow">Topset openen</div><span class="chev">${I.chev}</span></a>
     <button class="row tap" data-act="share-claude"><div class="badge" style="background:var(--accent)">${I.doc}</div><div class="grow"><div class="title">Deel met Claude</div><div class="sub">Kopieert een anonieme samenvatting van 14 dagen</div></div><span class="chev">${I.chev}</span></button>
     <button class="row tap" data-act="export"><div class="grow">Exporteer back-up (JSON)</div><span class="chev">${I.chev}</span></button>
     <button class="row tap" data-act="export-csv"><div class="grow">Exporteer als CSV<div class="sub">voor Numbers of Excel: alle dagen en al je topsets</div></div><span class="chev">${I.chev}</span></button>
@@ -3208,6 +3210,17 @@ const actions = {
     clearDraftLS();
     location.hash = `#/session/${clean.id}`;
     if (wasNew) setTimeout(() => openSheet(workoutSummarySheet(clean.id)), 450); else toast('Training bewaard');
+  },
+  async 'copy-strength'() {
+    const g = S.settings.goals || {};
+    const data = { app: 'pulse-strength', version: 1, exportedAt: new Date().toISOString(), settings: { bodyweight: S.settings.bodyweight, defaultSets: S.settings.defaultSets, style: S.settings.style, restSec: S.settings.restSec, restTimer: S.settings.restTimer, goals: { upper: g.upper, lower: g.lower } }, strength: S.strength };
+    const txt = JSON.stringify(data);
+    const n = S.strength.sessions.filter((s) => !s.deleted).length;
+    try { await navigator.clipboard.writeText(txt); toast(`${n} trainingen gekopieerd — open Topset en tik op "Plak uit Pulse"`); }
+    catch {
+      openSheet(`<div class="sh-head"><h2>Krachtlog voor Topset</h2><div class="eyebrow">Selecteer alles en kopieer</div></div><textarea class="notes mt" style="min-height:300px" readonly>${esc(txt)}</textarea>`);
+      setTimeout(() => { const t = document.querySelector('.sheet textarea'); t?.focus(); t?.select(); }, 300);
+    }
   },
   async 'share-claude'() {
     const pts = loadSeries(today());

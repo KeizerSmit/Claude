@@ -1,6 +1,6 @@
 // Service worker: app direct uit de cache starten (stale-while-revalidate),
 // nieuwe versie op de achtergrond ophalen. API-verkeer gaat altijd naar het netwerk.
-const VERSION = 'pulse-v62';
+const VERSION = 'pulse-v63';
 const SHELL = [
   './', 'index.html', 'config.js', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/util.js', 'js/store.js', 'js/auth.js', 'js/api.js', 'js/sync.js',
@@ -19,7 +19,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Topset (/topset/) is een eigen app met een eigen service worker.
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/topset/')) return;
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     const cached = await cache.match(e.request, { ignoreSearch: true });
     const network = fetch(e.request).then((res) => { if (res.ok) cache.put(e.request, res.clone()); return res; }).catch(() => null);

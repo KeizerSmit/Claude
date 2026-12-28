@@ -1,0 +1,8 @@
+/* Topset-specifiek: welkomstscherm */
+.welcome { max-width: 520px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 48px) 0 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.welcome h1 { font-family: var(--font-display); font-size: 40px; letter-spacing: -.02em; margin: 6px 0 0; }
+.welcome > p { margin: 0 0 8px; }
+.wl-logo { width: 84px; height: 84px; margin: 0 auto; border-radius: 22px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #ffb340, #ff7a00); box-shadow: 0 14px 40px rgba(255, 140, 0, .35); }
+.wl-logo svg { width: 46px; height: 46px; }
+.welcome .card { margin: 0; }
+.welcome label.btn { align-items: center; justify-content: center; gap: 8px; }
